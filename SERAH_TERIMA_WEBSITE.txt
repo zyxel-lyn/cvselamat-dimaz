@@ -1,0 +1,168 @@
+================================================================
+SERAH TERIMA — WEBSITE E-COMMERCE CV. SELAMAT
+Sistem Informasi E-Commerce Berbasis Web
+Proyek Akhir M. Dimaz Qasthary — D3 Manajemen Informatika FMIPA USK
+Tanggal build: 29 November 2026
+================================================================
+
+STATUS: SELESAI — semua fase kerja tuntas, menunggu audit & approval
+================================================================
+
+1. LOKASI & CARA MENJALANKAN
+----------------------------------------------------------------
+Folder proyek : C:\laragon\www\cvselamat
+Alamat lokal  : http://127.0.0.1:8000
+
+Cara menjalankan (2 langkah):
+  1. Nyalakan MySQL: Laragon > Start All (atau jalankan mysqld)
+  2. Buka terminal di folder proyek, jalankan: php artisan serve
+
+AKUN DEMO
+  Admin     : admin@cvselamat.test  / password
+  Pelanggan : budi@example.test     / password
+              sinta@example.test    / password
+
+2. KESESUAIAN DENGAN PROPOSAL
+----------------------------------------------------------------
+Acuan: "LAPORAN DIMAS SEMPRO (KEMAL)-2.pdf" + ERD + 21 screenshot
+di D:\Dimas PEKA\TA DIMAS\TA DIMAS\Tampilan Halaman\
+
+KELENGKAPAN HALAMAN: 20/20 halaman pada proposal (Gambar 3.5 - 3.24)
+SEMUA ADA dan berfungsi.
+
+  Gambar 3.5  Beranda                  ........ ADA
+  Gambar 3.6  Daftar Produk            ........ ADA (pencarian + filter kategori)
+  Gambar 3.7  Detail Produk            ........ ADA (gambar, nama, harga, deskripsi,
+                                                 spesifikasi, stok, tombol keranjang/beli)
+  Gambar 3.8  Login                    ........ ADA
+  Gambar 3.9  Registrasi               ........ ADA (nama, email, telepon, sandi, konfirmasi)
+  Gambar 3.10 Keranjang Belanja        ........ ADA (ubah jumlah, hapus, subtotal, total)
+  Gambar 3.11 Pemesanan (Checkout)     ........ ADA (penerima, alamat, telepon, metode
+                                                 pengiriman, metode bayar, ringkasan biaya)
+  Gambar 3.12 Pesanan Berhasil         ........ ADA (nomor pesanan, ringkasan, total)
+  Gambar 3.13 Profil Pelanggan         ........ ADA (nama, email, telepon, alamat, ubah sandi)
+  Gambar 3.14 Tentang Kami & Kontak    ........ ADA (profil toko, layanan, kontak, form pesan)
+  Gambar 3.15 Login Admin              ........ ADA
+  Gambar 3.16 Dashboard Admin          ........ ADA (produk, pesanan, pelanggan, pendapatan,
+                                                 grafik penjualan, pesanan terbaru, terlaris)
+  Gambar 3.17 Manajemen Produk         ........ ADA (tambah, ubah, hapus)
+  Gambar 3.18 Laporan Penjualan        ........ ADA (total pendapatan, transaksi, grafik,
+                                                 filter periode, ekspor CSV)
+  Gambar 3.19 Manajemen Kategori       ........ ADA (tambah, ubah, hapus)
+  Gambar 3.20 Manajemen Pelanggan      ........ ADA (nama, email, telepon, tgl daftar, status)
+  Gambar 3.21 Manajemen Pesanan        ........ ADA (detail + ubah status: diterima,
+                                                 diproses, dikirim, selesai)
+  Gambar 3.22 Manajemen Transaksi      ........ ADA (nomor, pesanan, pelanggan, tanggal,
+                                                 metode, jumlah, status, verifikasi)
+  Gambar 3.23 Pengaturan Toko          ........ ADA (nama, deskripsi, alamat, telepon,
+                                                 email, jam operasional, logo)
+  Gambar 3.24 Riwayat Pesanan          ........ ADA (nomor, tanggal, produk, bayar, status)
+
+FITUR YANG SENGAJA TIDAK DIBUAT (karena tidak ada di proposal/ERD)
+  - Rating, ulasan, testimoni
+  - Diskon, harga coret, kupon
+  - Merek produk, SKU
+  Alasan: teks proposal hasil pencarian = 0 kemunculan untuk semua
+  istilah di atas, dan tidak ada entitasnya di ERD. Screenshot mockup
+  memiliki elemen ini, tetapi dokumen resmi yang diikuti.
+
+3. TEKNOLOGI
+----------------------------------------------------------------
+Framework  : Laravel (PHP 8.3)
+Database   : MySQL 8.0.30 (13 tabel)
+Frontend   : Blade + Bootstrap 5.3.3 (lokal, tanpa CDN — aman offline)
+Autentikasi: 2 guard terpisah (pelanggan & admin)
+Pengujian  : semua halaman diuji lewat HTTP + browser nyata
+
+STRUKTUR DATABASE (13 tabel)
+  users, admins, categories, products, carts, orders, order_details,
+  payments, settings, sessions, cache, jobs, migrations
+
+Catatan: 3 tabel TAMBAHAN dibanding ERD proposal (categories, carts,
+settings) karena aplikasi memang membutuhkannya — menu Kategori,
+Keranjang Belanja, dan Pengaturan Toko semuanya disebut di proposal.
+@@@ Ini perlu dicatat di laporan bila dosen menanyakan ERD.
+
+4. HASIL PENGUJIAN
+----------------------------------------------------------------
+  - 26/26 pemeriksaan HTTP lolos (semua halaman + aksi CRUD)
+  - 21/22 halaman lolos di browser nyata (Edge/Chromium)
+  - 1 (checkout) ter-redirect ke keranjang saat kosong = perilaku benar
+  - Mobile 375px: tidak ada overflow horizontal
+  - Tidak ada error di log aplikasi
+
+BUKTI SCREENSHOT (27 file):
+  Folder screenshot hasil pengujian di komputer pengembang\
+  01-beranda.png            13-admin-produk.png
+  02-katalog.png            14-admin-kategori.png
+  03-detail-produk.png      15-admin-pesanan.png
+  04-login.png              16-admin-pelanggan.png
+  05-registrasi.png         17-admin-transaksi.png
+  06-tentang-kami.png       18-admin-laporan.png
+  07-kontak.png             19-admin-pengaturan.png
+  08-keranjang.png          20-mobile-katalog.png
+  09-checkout.png           21-...
+  10-riwayat-pesanan.png
+  11-profil.png
+  12-admin-dashboard.png
+
+5. PERBAIKAN TEKNIS SELAMA BUILD (sudah beres)
+----------------------------------------------------------------
+  - Pagination tampil bergaya Tailwind tanpa CSS -> diganti Bootstrap 5
+  - Teks pagination bahasa Inggris -> Indonesia ("Menampilkan 1 sampai
+    10 dari 21 hasil")
+  - Sidebar katalog menimpa footer (height:100%) -> dipisah .side-card
+  - Grafik dashboard jadi satu blok -> data 6 bulan + perbaikan tinggi
+  - Angka status pesanan desimal "1.00" -> cast integer
+  - Laporan admin error 500 (kolom ambigu) -> kualifikasi tabel
+  - Kolom Aksi transaksi kosong -> tombol Detail ditambahkan
+  - APP_URL tidak cocok -> diselaraskan dengan alamat akses
+
+6. FOTO PRODUK (SUDAH DISETUJUI KLIEN)
+----------------------------------------------------------------
+  21 foto produk, semuanya dari Pexels (lisensi bebas pakai komersial).
+  Bukan potongan screenshot, bukan foto merek resmi. Diberi keterangan
+  jujur di halaman preview.
+
+  Lokasi : public/assets/produk/  (nama file = slug produk)
+  Sumber : public/assets/produk/SUMBER-FOTO.md (lengkap dengan ID)
+  Preview: public/preview-foto-produk.html (1 file, bisa dibuka di HP)
+  Total  : 1,0 MB untuk 21 foto
+
+  MENGGANTI FOTO NANTI (tanpa sentuh kode):
+    1. Taruh foto di  database/foto-baru/
+       Nama bebas: "ASUS Zenbook 14 OLED.jpg" atau asus-zenbook-14-oled.jpg
+    2. Jalankan       php database/scripts/ganti-foto.php --cek   (pratinjau)
+    3. Jalankan       php database/scripts/ganti-foto.php         (terapkan)
+       Foto otomatis di-crop ke 800x600 supaya kartu tetap rapi.
+
+7. YANG BELUM (opsional)
+----------------------------------------------------------------
+  a. Upload foto produk lewat panel admin belum ada (masih lewat skrip
+     di atas). Bisa ditambahkan bila perlu.
+  b. Midtrans belum terpasang (sesuai keputusan: transfer manual +
+     verifikasi admin dulu).
+  c. Logo toko diambil dari file klien (Logo Cv Selamat.png), sudah
+     diperkecil dari 1,14 MB menjadi 12 KB agar cepat dimuat.
+
+8. FILE PENTING
+----------------------------------------------------------------
+  routes/web.php                    semua alur aplikasi
+  app/Http/Controllers/             logika (7 customer + 8 admin)
+  resources/views/                  tampilan (Blade)
+  database/migrations/              13 tabel
+  database/seeders/DatabaseSeeder.php  data awal
+  Database (MySQL)                  data demo (21 produk, 22 pesanan, 7 kategori)
+  public/assets/produk/             21 foto produk + SUMBER-FOTO.md
+  database/scripts/ganti-foto.php   pengganti foto massal (dengan mode --cek)
+  database/scripts/buat-preview-foto.php  generator halaman preview
+  public/preview-foto-produk.html   preview foto untuk klien
+  DESIGN.md                         arah desain (warna, tipografi, dial)
+  PROJECT_STATE.md / DECISIONS.md / WBS.md / FLOW_BASELINE.md
+                                    catatan proyek & keputusan
+
+================================================================
+SILAKAN AUDIT. Setelah disetujui, langkah berikutnya bisa:
+mengganti gambar produk dengan foto asli, menambah upload foto di
+admin, atau memasang Midtrans.
+================================================================

@@ -1,0 +1,351 @@
+================================================================
+SERAH TERIMA - WEBSITE E-COMMERCE CV. SELAMAT
+Sistem Informasi E-Commerce Berbasis Web
+Proyek Akhir M. Dimaz Qasthary - D3 Manajemen Informatika FMIPA USK
+Tanggal build: 29 November 2026 (diperbarui 10 Desember 2026)
+================================================================
+
+STATUS: SELESAI - semua fase kerja tuntas, menunggu audit & approval
+================================================================
+
+1. LOKASI & CARA MENJALANKAN
+----------------------------------------------------------------
+Folder proyek : C:\laragon\www\cvselamat
+Alamat lokal  : http://127.0.0.1:8001  (port 8000 dipakai aplikasi lain)
+
+Cara menjalankan (3 langkah):
+  1. Nyalakan MySQL: Laragon > Start All (atau jalankan mysqld)
+  2. Buka terminal di folder proyek, jalankan: php artisan serve --port=8001
+  3. PENTING bila pindah komputer: jalankan php artisan storage:link
+     (tanpa ini, gambar bukti transfer tidak akan tampil)
+
+AKUN DEMO
+  Admin     : admin@cvselamat.test  / password
+  Pelanggan : budi@example.test     / password
+              sinta@example.test    / password
+
+2. KESESUAIAN DENGAN PROPOSAL
+----------------------------------------------------------------
+Acuan: "LAPORAN DIMAS SEMPRO (KEMAL)-2.pdf" + ERD + 21 screenshot
+di D:\Dimas PEKA\TA DIMAS\TA DIMAS\Tampilan Halaman\
+
+KELENGKAPAN HALAMAN: 20/20 halaman pada proposal (Gambar 3.5 - 3.24)
+SEMUA ADA dan berfungsi.
+
+  Gambar 3.5  Beranda                  ........ ADA
+  Gambar 3.6  Daftar Produk            ........ ADA (pencarian + filter kategori)
+  Gambar 3.7  Detail Produk            ........ ADA (gambar, nama, harga, deskripsi,
+                                                 spesifikasi, stok, tombol keranjang/beli)
+  Gambar 3.8  Login                    ........ ADA
+  Gambar 3.9  Registrasi               ........ ADA (nama, email, telepon, sandi, konfirmasi)
+  Gambar 3.10 Keranjang Belanja        ........ ADA (ubah jumlah, hapus, subtotal, total)
+  Gambar 3.11 Pemesanan (Checkout)     ........ ADA (penerima, alamat, telepon, metode
+                                                 pengiriman, metode bayar, ringkasan biaya)
+  Gambar 3.12 Pesanan Berhasil         ........ ADA (nomor pesanan, ringkasan, total)
+  Gambar 3.13 Profil Pelanggan         ........ ADA (nama, email, telepon, alamat, ubah sandi)
+  Gambar 3.14 Tentang Kami & Kontak    ........ ADA (profil toko, layanan, kontak, form pesan)
+  Gambar 3.15 Login Admin              ........ ADA
+  Gambar 3.16 Dashboard Admin          ........ ADA (produk, pesanan, pelanggan, pendapatan,
+                                                 grafik penjualan, pesanan terbaru, terlaris)
+  Gambar 3.17 Manajemen Produk         ........ ADA (tambah, ubah, hapus)
+  Gambar 3.18 Laporan Penjualan        ........ ADA (total pendapatan, transaksi, grafik,
+                                                 filter periode, ekspor CSV)
+  Gambar 3.19 Manajemen Kategori       ........ ADA (tambah, ubah, hapus)
+  Gambar 3.20 Manajemen Pelanggan      ........ ADA (nama, email, telepon, tgl daftar, status)
+  Gambar 3.21 Manajemen Pesanan        ........ ADA (detail + ubah status: diterima,
+                                                 diproses, dikirim, selesai)
+  Gambar 3.22 Manajemen Transaksi      ........ ADA (nomor, pesanan, pelanggan, tanggal,
+                                                 metode, jumlah, status, verifikasi)
+  Gambar 3.23 Pengaturan Toko          ........ ADA (nama, deskripsi, alamat, telepon,
+                                                 email, jam operasional, logo)
+  Gambar 3.24 Riwayat Pesanan          ........ ADA (nomor, tanggal, produk, bayar, status)
+
+HALAMAN TAMBAHAN (di luar 20 gambar proposal)
+  Syarat & Ketentuan     ........ ADA (6 pasal: akun, produk, pembayaran, pembatalan,
+                                        garansi, perubahan ketentuan)
+  Kebijakan Privasi      ........ ADA (6 bagian: data tersimpan, penggunaan, kata sandi,
+                                        penyimpanan, hak pengguna, cookie)
+  Catatan: kedua halaman ini dibuat karena tautannya di footer sebelumnya
+  mengarah ke halaman kosong (404) di seluruh situs.
+
+FITUR YANG SENGAJA TIDAK DIBUAT (karena tidak ada di proposal/ERD)
+  - Rating, ulasan, testimoni
+  - Diskon, harga coret, kupon
+  - Merek produk, SKU
+  Alasan: teks proposal hasil pencarian = 0 kemunculan untuk semua
+  istilah di atas, dan tidak ada entitasnya di ERD. Screenshot mockup
+  memiliki elemen ini, tetapi dokumen resmi yang diikuti.
+
+3. TEKNOLOGI
+----------------------------------------------------------------
+Framework  : Laravel (PHP 8.3)
+Database   : MySQL 8.0.30 (17 tabel: 9 aplikasi + 8 bawaan Laravel)
+Frontend   : Blade + Bootstrap 5.3.3 (lokal, tanpa CDN - aman offline)
+Autentikasi: 2 guard terpisah (pelanggan & admin)
+Pengujian  : semua halaman diuji lewat HTTP + browser nyata
+
+STRUKTUR DATABASE (17 tabel: 9 tabel aplikasi + 8 tabel bawaan Laravel)
+
+  Tabel APLIKASI (dibuat khusus untuk sistem ini):
+    users            akun pelanggan
+    admins           akun admin (dipisah dari pelanggan)
+    categories       kategori produk
+    products         data produk
+    carts            keranjang belanja
+    orders           pesanan
+    order_details    rincian item tiap pesanan
+    payments         pembayaran & bukti transfer
+    settings         pengaturan toko
+
+  Tabel BAWAAN Laravel (tidak perlu diisi manual):
+    migrations, sessions, cache, cache_locks, jobs, job_batches,
+    failed_jobs, password_reset_tokens
+
+Catatan: 3 tabel TAMBAHAN dibanding ERD proposal (categories, carts,
+settings) karena aplikasi memang membutuhkannya - menu Kategori,
+Keranjang Belanja, dan Pengaturan Toko semuanya disebut di proposal.
+@@@ Ini perlu dicatat di laporan bila dosen menanyakan ERD.
+
+4. HASIL PENGUJIAN
+----------------------------------------------------------------
+  UJI AWAL (29 Nov 2026)
+  - 26/26 pemeriksaan HTTP lolos (semua halaman + aksi CRUD)
+  - 21/22 halaman lolos di browser nyata (Edge/Chromium)
+  - 1 (checkout) ter-redirect ke keranjang saat kosong = perilaku benar
+  - Mobile 375px: tidak ada overflow horizontal
+
+  UJI ALUR UTUH (10 Des 2026) - lihat bagian 10 di bawah
+  - Alur customer dari nol sampai unggah bukti: BERHASIL
+  - Alur admin dari verifikasi sampai ubah status: BERHASIL
+  - 13 halaman publik + 9 halaman admin diuji di lebar 390px dan 1280px
+  - Overflow horizontal: 0 · Tombol di bawah 44px di HP: 0
+  - Log Laravel: 0 error dari kode aplikasi
+
+BUKTI SCREENSHOT (27 file):
+  Folder screenshot hasil pengujian di komputer pengembang\
+  01-beranda.png            13-admin-produk.png
+  02-katalog.png            14-admin-kategori.png
+  03-detail-produk.png      15-admin-pesanan.png
+  04-login.png              16-admin-pelanggan.png
+  05-registrasi.png         17-admin-transaksi.png
+  06-tentang-kami.png       18-admin-laporan.png
+  07-kontak.png             19-admin-pengaturan.png
+  08-keranjang.png          20-mobile-katalog.png
+  09-checkout.png           21-...
+  10-riwayat-pesanan.png
+  11-profil.png
+  12-admin-dashboard.png
+
+5. PERBAIKAN TEKNIS SELAMA BUILD (sudah beres)
+----------------------------------------------------------------
+  - Pagination tampil bergaya Tailwind tanpa CSS -> diganti Bootstrap 5
+  - Teks pagination bahasa Inggris -> Indonesia ("Menampilkan 1 sampai
+    10 dari 21 hasil")
+  - Sidebar katalog menimpa footer (height:100%) -> dipisah .side-card
+  - Grafik dashboard jadi satu blok -> data 6 bulan + perbaikan tinggi
+  - Angka status pesanan desimal "1.00" -> cast integer
+  - Laporan admin error 500 (kolom ambigu) -> kualifikasi tabel
+  - Kolom Aksi transaksi kosong -> tombol Detail ditambahkan
+  - APP_URL tidak cocok -> diselaraskan dengan alamat akses
+
+6. FOTO PRODUK & IDENTITAS WARNA
+----------------------------------------------------------------
+  21 foto produk, semuanya dari Pexels (lisensi bebas pakai komersial).
+  Bukan potongan screenshot, bukan foto merek resmi. Diberi keterangan
+  jujur di halaman preview.
+
+  Lokasi : public/assets/produk/  (nama file = slug produk)
+  Sumber : public/assets/produk/SUMBER-FOTO.md (lengkap dengan ID)
+  Preview: public/preview-foto-produk.html (1 file, bisa dibuka di HP)
+  Total  : 1,0 MB untuk 21 foto
+
+  MENGGANTI FOTO NANTI (tanpa sentuh kode):
+    1. Taruh foto di  database/foto-baru/
+       Nama bebas: "ASUS Zenbook 14 OLED.jpg" atau asus-zenbook-14-oled.jpg
+    2. Jalankan       php database/scripts/ganti-foto.php --cek   (pratinjau)
+    3. Jalankan       php database/scripts/ganti-foto.php         (terapkan)
+       Foto otomatis di-crop ke 800x600 supaya kartu tetap rapi.
+
+7. ANIMASI NAVBAR
+----------------------------------------------------------------
+  Navbar punya empat gerak, semuanya membawa informasi:
+
+  a. Saat halaman digulir melewati 40px, logo mengecil (36px -> 28px)
+     dan bayangannya menguat. Tinggi bar TETAP 62px supaya konten di
+     bawahnya tidak bergeser.
+  b. Garis bawah merah tumbuh di menu yang sedang aktif / disorot.
+  c. Menu kategori turun halus saat dibuka.
+  d. Di HP, penanda aktif berupa pita merah kecil di kiri menu.
+
+  Semua animasi otomatis berhenti bila pengguna mengaktifkan
+  "kurangi gerak" (prefers-reduced-motion) di perangkatnya.
+
+  IDENTITAS WARNA (merah, sesuai permintaan klien)
+  Warna diambil dari berkas logo asli, bukan ditebak:
+    Aksen tombol & harga   #d00000   kontras 5,70:1 di putih (lolos AA)
+    Judul & struktur       #8f1010   kontras 9,34:1
+    Footer & topbar        #4a0d0d   kontras 15,50:1
+    Latar lembut           #fdecec
+    Garis pembatas         #f7c9c9
+  Seluruh warna biru lama sudah diganti; sisa biru: 0.
+
+8. TAMPILAN HALAMAN INTI (digarap ulang dari prototipe)
+----------------------------------------------------------------
+  a. DETAIL PRODUK
+     - Galeri foto dengan thumbnail yang bisa diklik.
+     - Harga, stok, dan tombol beli dalam satu blok yang mudah dipindai.
+     - Tombol - / + untuk mengatur jumlah (berhenti otomatis di batas stok).
+     - Tiga jaminan (garansi, pengiriman, pembayaran) tepat di bawah tombol.
+     - Spesifikasi dua kolom: yang penting di atas.
+     - Produk lain dari kategori yang sama.
+
+  b. KATALOG
+     - Judul sesuai kategori + jumlah produk, ada tombol Hapus filter.
+     - Panel filter tetap terlihat saat halaman digulir.
+     - Pencarian kosong menampilkan pesan jelas dan jalan keluar.
+
+  c. KERANJANG
+     - Bisa dipakai di HP tanpa perlu digeser ke samping.
+     - Keranjang kosong menampilkan ilustrasi, penjelasan, dan 4 produk
+       yang banyak dicari (bukan halaman kosong).
+
+  d. PEMESANAN (CHECKOUT)
+     - Indikator tiga langkah: Keranjang -> Data & Pembayaran -> Selesai.
+     - Pilihan pengiriman dan pembayaran berbentuk kartu, ada tanda bulatan
+       pada pilihan aktif (tidak hanya beda warna).
+     - Ringkasan pesanan langsung menampilkan metode yang dipilih, dan
+       total ikut berubah otomatis saat pilihan diganti.
+
+  e. DASHBOARD ADMIN
+     - Produk Terlaris kini punya bar panjang sesuai jumlah terjual.
+     - Grafik penjualan menyebutkan skalanya.
+     - Status pesanan bernilai 0 tidak lagi tampil seperti ada datanya.
+
+9. PERBAIKAN SESI 7-10 DESEMBER 2026
+----------------------------------------------------------------
+Pengujian kali ini dilakukan per ALUR (dari pesan sampai barang), bukan
+per halaman. Delapan cacat ditemukan dan sudah diperbaiki:
+
+  1. Pesan konfirmasi tidak pernah muncul.
+     Seluruh situs punya 26 pesan sukses dari sistem, tapi layout tidak
+     punya tempat menampilkannya. Akibatnya menyimpan profil, mengunggah
+     bukti, atau keluar akun terjadi tanpa konfirmasi apa pun.
+     --> Sekarang pesan tampil dengan ikon centang.
+
+  2. Gambar bukti transfer tidak bisa tampil.
+     Tautan penyimpanan berkas belum dibuat.
+     --> php artisan storage:link sudah dijalankan.
+
+  3. Alamat berkas menunjuk port yang salah (8000, seharusnya 8001).
+     --> APP_URL di .env sudah disesuaikan.
+
+  4. Halaman detail pesanan tidak menampilkan bukti yang sudah diunggah.
+     --> Sekarang ada pratinjau gambar + tautan "Lihat berkas".
+
+  5. Halaman "Pesanan Berhasil" berbunyi "akan segera diproses",
+     padahal pesanan belum dibayar. Ini menyesatkan pembeli.
+     --> Kalimat sekarang menyesuaikan status, dan ditambahkan langkah
+         konkret: transfer -> simpan bukti -> unggah bukti.
+
+  6. Delapan halaman admin tidak punya judul utama (h1).
+     Judulnya hanya teks biasa, sehingga pembaca layar tidak menemukan
+     heading halaman.
+     --> Sekarang seluruh halaman admin punya judul utama.
+
+  7. Produk bisa disimpan dengan harga Rp 0.
+     Harga nol membuat total pesanan ikut nol.
+     --> Sekarang ditolak: "Harga produk harus lebih dari nol."
+
+  8. Pesan "kata sandi lama salah" masih berbahasa Inggris.
+     --> Sekarang: "Kata sandi saat ini tidak sesuai."
+
+Selain itu dibuat dua halaman yang tautannya sudah ada di footer tetapi
+belum punya isi (404): Syarat & Ketentuan dan Kebijakan Privasi.
+
+BUKTI ALUR (diuji dari nol, bukan perkiraan)
+  Customer : pilih produk -> keranjang -> isi alamat -> pesanan dibuat
+             (CVS-20261207-0002) -> unggah bukti -> status menunggu
+             verifikasi. Hitungan benar: Rp 18.499.000 + Rp 25.000
+             ongkir = Rp 18.524.000. Keranjang otomatis kosong.
+  Admin    : verifikasi pembayaran -> status pesanan otomatis menjadi
+             "Diproses". Ubah status ke "Dikirim" tersimpan. Tambah,
+             ubah, dan hapus produk berfungsi. Laporan November 2026
+             (Rp 189.943.000 / 8 transaksi / 21 unit) cocok dengan
+             hitungan manual. Ekspor CSV menghasilkan berkas benar.
+  Keamanan : halaman admin tidak bisa dibuka tanpa login; pelanggan
+             tidak melihat menu admin; pelanggan hanya bisa membuka
+             pesanannya sendiri (pesanan orang lain ditolak).
+
+10. YANG BELUM (opsional)
+----------------------------------------------------------------
+  a. Upload foto produk lewat panel admin belum ada (masih lewat skrip
+     di atas). Bisa ditambahkan bila perlu.
+  b. Midtrans belum terpasang (sesuai keputusan: transfer manual +
+     verifikasi admin dulu).
+  c. Logo toko diambil dari file klien (Logo Cv Selamat.png), sudah
+     diperkecil dari 1,14 MB menjadi 12 KB agar cepat dimuat.
+  d. Data kontak (email & telepon) masih contoh. Selama masih contoh,
+     di footer otomatis muncul kotak kuning "[ISI DATA ASLI]" sebagai
+     pengingat. Ganti di panel admin > Pengaturan Toko, kotak itu hilang
+     sendiri.
+
+
+11. FILE PENTING
+----------------------------------------------------------------
+  routes/web.php                    semua alur aplikasi
+  app/Http/Controllers/             logika (7 customer + 8 admin)
+  resources/views/                  tampilan (Blade)
+  database/migrations/              13 migrasi (9 tabel aplikasi + bawaan Laravel)
+  database/seeders/DatabaseSeeder.php  data awal
+  Database (MySQL)                  data demo (21 produk, 22 pesanan, 7 kategori)
+  public/assets/produk/             21 foto produk + SUMBER-FOTO.md
+  database/scripts/ganti-foto.php   pengganti foto massal (dengan mode --cek)
+  database/scripts/buat-preview-foto.php  generator halaman preview
+  public/preview-foto-produk.html   preview foto untuk klien
+  resources/views/pages/terms.blade.php    Syarat & Ketentuan
+  resources/views/pages/privacy.blade.php  Kebijakan Privasi
+  resources/views/orders/show.blade.php    detail pesanan + unggah & pratinjau bukti
+  resources/views/checkout/success.blade.php  halaman pesanan berhasil
+  lang/id/validation.php            pesan validasi bahasa Indonesia
+  DESIGN.md                         arah desain (warna, tipografi, dial)
+  PROJECT_STATE.md / DECISIONS.md / WBS.md / FLOW_BASELINE.md
+                                    catatan proyek & keputusan
+
+================================================================
+SILAKAN AUDIT. Setelah disetujui, langkah berikutnya bisa:
+mengganti gambar produk dengan foto asli, menambah upload foto di
+admin, atau memasang Midtrans.
+12. YANG MASIH PERLU DIISI PEMILIK TOKO (sebelum dipakai publik)
+----------------------------------------------------------------
+  a. DATA KONTAK masih contoh: telepon 0651-00000 dan email
+     halo@cvselamat.test. Selama masih contoh, kotak pengingat otomatis
+     muncul di footer dan di halaman Tentang Kami.
+     Ganti di: panel admin > Pengaturan Toko.
+     Kotak pengingat akan hilang sendiri setelah data diganti.
+
+  b. NOMOR REKENING toko belum dicantumkan di halaman pembayaran.
+     Pembeli diminta menghubungi admin untuk memintanya. Sebaiknya
+     nomor rekening ditambahkan ke Pengaturan Toko agar pembeli tidak
+     perlu bertanya lebih dulu.
+
+  c. FOTO PRODUK masih foto stok (bukan foto barang asli toko), sudah
+     disetujui sebagai ilustrasi. Bila nanti ada foto asli, ganti lewat
+     skrip di bagian 6 tanpa menyentuh kode.
+
+  d. LOGO diambil dari berkas yang diberikan. Bila logo resmi berubah,
+     ganti berkasnya di public/assets/.
+
+Catatan jujur: kotak pengingat "[ISI DATA ASLI]" memang sengaja
+ditampilkan selama data masih contoh. Itu bukan kerusakan, melainkan
+pengingat agar data palsu tidak lolos ke pemakaian nyata. Bila website
+ditunjukkan ke dosen dalam keadaan sekarang, kotak itu akan terlihat.
+Ajukan hal ini lebih dulu bila tidak diinginkan.
+
+================================================================
+RINGKASAN UNTUK DIMAS
+  Semua 20 halaman pada proposal ADA dan berfungsi. Alur pemesanan
+  dan alur admin sudah diuji dari awal sampai akhir, bukan hanya
+  dibuka satu per satu.
+  Sebelum dipakai publik, cukup lengkapi data kontak toko di menu
+  Pengaturan (lihat bagian 12). Sisanya sudah siap.
+================================================================

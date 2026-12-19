@@ -1,0 +1,734 @@
+:root{
+  /* Identitas diambil dari warna logo CV. Selamat (#d00000).
+     --cv-navy & --cv-blue sengaja dipertahankan sebagai nama agar
+     seluruh berkas lama tetap bekerja tanpa diubah satu per satu. */
+  --cv-navy:#8f1010;        /* teks judul & struktur */
+  --cv-navy-dark:#4a0d0d;   /* footer & topbar */
+  --cv-blue:#d00000;        /* aksen utama, sama dengan logo */
+  --cv-light:#f5f7fb;
+  --cv-red:#e02434;
+  --cv-merah-logo:#d00000;
+  --cv-merah-tua:#8f1010;
+  --cv-merah-gelap:#4a0d0d;
+  --cv-merah-muda:#fdecec;
+  --cv-merah-garis:#f7c9c9;
+}
+body{background:#fff;color:#1f2937;font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+.topbar{background:var(--cv-navy-dark);color:#cbd5e1;font-size:.8rem}
+.topbar a{color:#e2e8f0;text-decoration:none}
+.navbar-cv{background:#fff;box-shadow:0 1px 8px rgba(74,13,13,.08);
+ /* Tinggi dikunci 62px: menyusutkan tinggi memicu pergeseran konten (CLS).
+    Yang berubah saat digulir hanya bayangan dan skala logo di dalam ruang tetap. */
+ padding:.5rem 0!important;min-height:62px;
+ transition:box-shadow .2s ease,background-color .2s ease}
+.navbar-cv.is-scrolled{box-shadow:0 2px 14px rgba(74,13,13,.16)}
+.navbar-cv .navbar-brand img{transform-origin:left center;transition:transform .2s ease}
+.navbar-cv.is-scrolled .navbar-brand img{transform:scale(.78)}
+.navbar-cv .nav-link{color:#334155;font-weight:500;position:relative}
+/* Garis bawah tumbuh dari tengah: penanda halaman aktif sekaligus umpan balik hover.
+   Dipakai ::before, bukan ::after, karena ::after milik Bootstrap pada
+   .dropdown-toggle (segitiga panah) tidak boleh ditimpa. */
+.navbar-cv .nav-link::before{content:"";position:absolute;left:50%;bottom:.35rem;width:0;height:2px;
+ background:var(--cv-blue);border-radius:2px;transform:translateX(-50%);
+ transition:width .2s ease}
+.navbar-cv .nav-link:hover::before,.navbar-cv .nav-link.is-active::before{width:calc(100% - 1.5rem)}
+/* Di layar sempit menu menumpuk vertikal: garis bawah selebar item akan tampak
+   seperti garis tabel, jadi diganti pita tipis di tepi kiri menu. */
+@media (max-width:991.98px){
+  .navbar-cv .nav-link{padding-left:1rem}
+  .navbar-cv .nav-link::before{left:0;bottom:50%;width:0;height:60%;transform:translateY(50%);
+    border-radius:0 2px 2px 0}
+  .navbar-cv .nav-link:hover::before,
+  .navbar-cv .nav-link.is-active::before,
+  .navbar-cv .nav-link.is-aktif-kategori::before{width:4px;height:60%}
+}
+.navbar-cv .nav-link.active,.navbar-cv .nav-link:hover{color:var(--cv-blue)}
+.brand-name{color:var(--cv-navy);font-weight:700;line-height:1.05}
+.brand-name small{display:block;font-weight:500;color:#64748b;font-size:.68rem;letter-spacing:.04em}
+.btn-cv{background:var(--cv-blue);border-color:var(--cv-blue);color:#fff}
+.btn-cv:hover{background:#8f1010;border-color:#8f1010;color:#fff}
+.btn-outline-cv{border-color:var(--cv-navy);color:var(--cv-navy)}
+.btn-outline-cv:hover{background:var(--cv-navy);color:#fff}
+.hero{background:linear-gradient(135deg,#4a0d0d,#8f1010 55%,#b81c1c);color:#fff;border-radius:1rem}
+.section-title{font-weight:700;color:var(--cv-navy)}
+.product-card{border:1px solid #e5e7eb;border-radius:.75rem;transition:.15s;height:100%}
+.product-card:hover{box-shadow:0 8px 24px rgba(74,13,13,.1);transform:translateY(-2px)}
+.product-thumb{background:var(--cv-light);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-radius:.75rem .75rem 0 0;color:#94a3b8}
+.product-thumb svg{width:56px;height:56px}
+.price{color:var(--cv-blue);font-weight:700}
+.cat-chip{letter-spacing:0;font-size:.72rem;background:#fdecec;color:#8f1010;padding:.15rem .5rem;border-radius:1rem}
+.out-of-stock{background:#fee2e2;color:#b91c1c;font-size:.72rem;padding:.15rem .5rem;border-radius:1rem}
+.in-stock{background:#dcfce7;color:#15803d;font-size:.72rem;padding:.15rem .5rem;border-radius:1rem}
+.footer-cv{background:var(--cv-navy-dark);color:#cbd5e1}
+.footer-cv a{color:#e2e8f0;text-decoration:none}
+.footer-cv a:hover{text-decoration:underline}
+.footer-cv .footer-title{color:#fff;font-weight:600;margin-bottom:.75rem}
+.detail-thumb{background:var(--cv-light);border-radius:.75rem;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+.detail-thumb svg{width:120px;height:120px}
+
+.side-card{border:1px solid #e5e7eb;border-radius:.75rem;background:#fff}
+.product-img{width:100%;height:100%;object-fit:cover;border-radius:.75rem .75rem 0 0;display:block}
+.detail-img{width:100%;height:100%;object-fit:cover;border-radius:.75rem;display:block}
+.product-thumb{overflow:hidden;padding:0}
+.detail-thumb{overflow:hidden;padding:0}
+
+/* --- craft pass: radius & shadow berlapis, angka tabular --- */
+.product-card,.side-card{border-radius:.65rem;box-shadow:0 1px 2px rgba(74,13,13,.04),0 4px 12px rgba(74,13,13,.05)}
+.product-card:hover{box-shadow:0 2px 4px rgba(74,13,13,.06),0 12px 28px rgba(74,13,13,.10)}
+.hero{border-radius:1.1rem}
+.form-control,.form-select{border-radius:.4rem}
+.btn{border-radius:.45rem}
+.price,.table td.text-end,.table tfoot td{font-variant-numeric:tabular-nums}
+.section-title{letter-spacing:-.02em}
+h1.section-title{letter-spacing:-.025em}
+a{color:#8f1010}
+a:hover{color:#8f1010}
+:focus-visible{outline:2px solid #d00000;outline-offset:2px}
+.table>:not(caption)>*>*{padding:.6rem .75rem}
+
+/* --- admin --- */
+.admin-body{background:#f7f9fc;min-height:100vh}
+.admin-shell{display:flex;min-height:100vh}
+.admin-sidebar{width:236px;background:#fdf2f2;border-right:1px solid #dfe6f1;flex-shrink:0}
+.admin-sidebar .side-brand{color:#8f1010;font-weight:700;padding:.9rem 1rem;border-bottom:1px solid #dfe6f1;display:block;text-decoration:none}
+.admin-sidebar .side-brand small{display:block;font-weight:500;color:#64748b;font-size:.68rem;letter-spacing:.04em}
+.admin-nav{padding:.5rem}
+.admin-nav a{display:flex;align-items:center;gap:.5rem;padding:.5rem .65rem;border-radius:.45rem;color:#334155;text-decoration:none;font-size:.9rem}
+.admin-nav a:hover{background:#e2e9f5}
+.admin-nav a.active{background:#8f1010;color:#fff;font-weight:600}
+.admin-main{flex:1;min-width:0}
+.admin-topbar{background:#fff;border-bottom:1px solid #e5e7eb;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+/* Judul halaman admin: h1 tanpa margin bawaan agar tetap rapat di topbar. */
+.admin-judul{font-size:.95rem;font-weight:600;color:#1f2937;margin:0;line-height:1.3}
+.admin-content{padding:1.25rem}
+.metric{border:1px solid #e5e7eb;border-radius:.65rem;background:#fff;padding:.9rem 1rem}
+.metric .label{font-size:.75rem;color:#64748b;text-transform:none}
+.metric .value{font-size:1.35rem;font-weight:700;color:#4a0d0d;font-variant-numeric:tabular-nums}
+.metric.primary{background:#fdf2f2;border-color:#f7c9c9}
+.admin-table{background:#fff;border:1px solid #e5e7eb;border-radius:.65rem;overflow:hidden}
+@media (max-width:900px){
+  .admin-shell{flex-direction:column}
+  .admin-sidebar{width:100%;border-right:0;border-bottom:1px solid #dfe6f1}
+  .admin-nav{display:flex;flex-wrap:wrap}
+  .admin-nav a{font-size:.82rem}
+}
+
+/* --- R-39: affordance dasar (base layer) --- */
+a[href], button:not(:disabled), summary, select:not(:disabled),
+label[for], input[type=checkbox], input[type=radio],
+[role=button]:not([aria-disabled=true]){cursor:pointer}
+button:disabled, [aria-disabled=true], select:disabled, input:disabled{cursor:not-allowed}
+
+/* --- R-39: prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* --- R-25: pastikan teks muted tetap memenuhi AA --- */
+.text-muted{color:#5b6472 !important}
+.small.text-muted{color:#5b6472 !important}
+
+/* --- R-32: skip link --- */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:#8f1010;color:#fff;
+  padding:.6rem 1rem;border-radius:0 0 .5rem 0;font-weight:600;text-decoration:none}
+.skip-link:focus{left:0;outline:2px solid #fff;outline-offset:-4px}
+
+/* --- R-25: perbaikan kontras terukur (badge & sidebar admin) --- */
+.badge.bg-success-subtle,.badge.text-success{color:#0f5132 !important}
+.badge.bg-danger-subtle{color:#842029 !important}
+.badge.bg-warning-subtle{color:#664d03 !important}
+.badge.bg-secondary-subtle{color:#41464b !important}
+.admin-sidebar .side-brand small{color:#475569}
+.admin-sidebar .side-brand{color:#8f1010}
+.admin-nav a.text-danger,.list-group-item.text-danger{color:#b02a37 !important}
+.text-muted.small,.metric .label{color:#4b5563 !important}
+.metric .label{color:#4b5563}
+
+/* --- R-03: target sentuh minimal 24px (WCAG 2.2 AA), 44px untuk aksi utama --- */
+.navbar-cv .nav-link{min-height:44px;display:flex;align-items:center}
+.footer-cv .list-unstyled a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;padding:0}
+.admin-nav a{min-height:36px}
+.list-group-item{min-height:36px;display:flex;align-items:center}
+@media (max-width:768px){
+  .navbar-cv .nav-link{min-height:44px}
+  .footer-cv .list-unstyled a{min-height:44px;display:flex;align-items:center}
+  .btn-sm{min-height:36px}
+}
+
+/* --- R-25 lanjutan: kontras terukur gelombang 2 --- */
+.admin-sidebar .btn-outline-danger{color:#a02a36 !important;border-color:#a02a36 !important}
+.admin-sidebar .btn-outline-danger:hover{background:#a02a36 !important;color:#fff !important}
+.side-brand small{color:#475569 !important}
+.btn-outline-secondary{color:#495057 !important;border-color:#adb5bd !important}
+.btn-outline-secondary:hover{background:#495057 !important;color:#fff !important}
+
+/* --- R-03 gelombang 2: tautan kecil di footer & tabel --- */
+.footer-cv hr + .d-flex a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;padding:0}
+.footer-cv .small a{display:inline-flex;align-items:center;min-height:44px}
+.admin-table td a,.side-card td a{display:inline-block;min-height:24px;line-height:1.5}
+@media (max-width:768px){
+  .admin-table td a,.side-card td a{min-height:32px}
+}
+
+/* --- R-25 gelombang 3: tagline navbar & tautan kecil --- */
+.brand-name small{color:#475569 !important}
+.navbar-cv .brand-name small{color:#475569 !important}
+.side-card a.small,.admin-table a.small{min-height:32px;display:inline-flex;align-items:center}
+.admin-nav a{min-height:38px}
+@media (max-width:768px){
+  .side-card a.small,.admin-table a.small{min-height:44px}
+}
+
+/* --- R-25/R-39: badge status, warna berbeda per status, semua >= 4.5:1 --- */
+.badge.status-menunggu{background:#fff3cd !important;color:#7c4a03 !important;border:1px solid #e6cf8b}
+.badge.status-diproses{background:#f9e3e3 !important;color:#5a1a1a !important;border:1px solid #f0cfcf}
+.badge.status-dikirim{background:#f9dcdc !important;color:#8f1010 !important;border:1px solid #e8a3a3}
+.badge.status-selesai{background:#d7f0e1 !important;color:#0f5132 !important;border:1px solid #a8dcc0}
+.badge.status-batal{background:#f8d7da !important;color:#842029 !important;border:1px solid #efb4b9}
+.badge.status-netral{background:#e9ecef !important;color:#41464b !important;border:1px solid #ced4da}
+
+/* --- Navbar: badge keranjang --- */
+.badge-jumlah{position:absolute;top:-.4rem;right:-.4rem;min-width:1.1rem;height:1.1rem;
+ padding:0 .28rem;font-size:.66rem;font-weight:700;line-height:1.1rem;text-align:center;
+ color:#fff;background:#b91c1c;border-radius:1rem;animation:badge-muncul .25s ease-out}
+@keyframes badge-muncul{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* Dropdown kategori: muncul halus agar tidak "melompat" saat dibuka. */
+.dropdown-kategori .dropdown-menu{animation:menu-turun .16s ease-out}
+@keyframes menu-turun{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Target sentuh navbar: menu 44px, tombol aksi 36px (di atas ambang WCAG 2.2 24px). */
+.navbar-cv .btn-sm{min-height:44px;display:inline-flex;align-items:center}
+.navbar-cv .form-control-sm{min-height:44px}
+/* Tombol & input di luar navbar juga 44px agar nyaman di layar sentuh. */
+.btn-sm{min-height:44px}
+.form-control-sm,.form-select-sm{min-height:44px}
+
+/* Target sentuh 44px untuk filter kategori, paginasi, dan tombol kecil di konten.
+   Ambang WCAG 2.2 AA adalah 24px; ini dinaikkan agar nyaman di layar sentuh. */
+.list-group-item{min-height:44px}
+.pagination .page-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.sidebar-filter .btn-sm,.list-group .btn-sm{min-height:44px}
+
+/* Tombol hamburger: area sentuh 44px. */
+.navbar-toggler{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Breadcrumb: area sentuh dinaikkan (link inline dalam paragraf dikecualikan WCAG). */
+.breadcrumb .breadcrumb-item a{display:inline-flex;align-items:center;min-height:32px;padding:0 .15rem}
+
+/* === PDP (halaman detail produk) ===
+   Tujuan: buy box yang bisa dipindai cepat (nama, harga, stok, tombol),
+   galeri yang meninggalkan ruang untuk spesifikasi, dan bukti kepercayaan
+   dekat tombol beli. */
+.pdp-galeri-utama{position:relative;background:#f5f7fb;border:1px solid #e5e7eb;
+  border-radius:.75rem;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.pdp-galeri-utama img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp-galeri-utama svg{width:72px;height:72px;color:#94a3b8}
+.pdp-stempel-habis{position:absolute;top:.75rem;left:.75rem;background:#1f2937;color:#fff;
+  font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:.3rem .6rem;border-radius:.35rem}
+.pdp-thumb{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.6rem}
+.pdp-thumb-item{padding:0;border:2px solid #e5e7eb;border-radius:.5rem;overflow:hidden;
+  background:#fff;cursor:pointer;aspect-ratio:4/3;transition:border-color .15s ease}
+.pdp-thumb-item img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp-thumb-item:hover{border-color:#94a3b8}
+.pdp-thumb-item.aktif{border-color:var(--cv-blue)}
+.pdp-thumb-item:focus-visible{outline:3px solid var(--cv-blue);outline-offset:2px}
+.pdp-catatan-galeri{font-size:.75rem;color:#4b5563;margin:.5rem 0 0;line-height:1.5}
+
+.pdp-buy{position:sticky;top:5rem}
+@media (max-width:991.98px){.pdp-buy{position:static}}
+.pdp-judul{font-size:1.5rem;font-weight:700;color:var(--cv-navy);line-height:1.25;
+  margin:.6rem 0 .75rem;letter-spacing:-.01em}
+.pdp-harga-baris{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem}
+.pdp-harga{font-size:1.6rem;font-weight:700;color:var(--cv-blue);font-variant-numeric:tabular-nums;line-height:1}
+.pdp-ringkas{color:#374151;line-height:1.6;margin-bottom:1rem}
+.pdp-poin{list-style:none;padding:0;margin:0 0 1.25rem;font-size:.875rem;color:#374151}
+.pdp-poin li{position:relative;padding-left:1.35rem;margin-bottom:.4rem;line-height:1.5}
+.pdp-poin li::before{content:"";position:absolute;left:0;top:.42rem;width:.5rem;height:.5rem;
+  border-radius:50%;background:var(--cv-blue);opacity:.55}
+
+.pdp-form{padding:1rem;border:1px solid #e5e7eb;border-radius:.65rem;background:#fbfcfe;margin-bottom:.75rem}
+.pdp-beli-baris{display:flex;gap:.5rem;align-items:stretch}
+.pdp-beli-baris .btn,.pdp-beli-baris .pdp-qty-kontrol{min-height:48px}
+.pdp-beli-baris .pdp-qty-kontrol{flex:0 0 auto}
+.pdp-tombol-beli{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+@media (max-width:400px){.pdp-beli-baris{flex-wrap:wrap;gap:.5rem}
+  .pdp-beli-baris .pdp-qty-kontrol{width:100%;justify-content:space-between}
+  .pdp-tombol-beli{width:100%}}
+.pdp-qty-kontrol{display:inline-flex;align-items:stretch;border:1px solid #cbd5e1;border-radius:.45rem;overflow:hidden;background:#fff}
+.pdp-qty-tombol{width:44px;height:44px;border:0;background:#f1f5f9;color:#8f1010;
+  font-size:1.15rem;font-weight:700;line-height:1;cursor:pointer;transition:background-color .15s ease}
+.pdp-qty-tombol:hover{background:#e2e8f0}
+.pdp-qty-tombol:focus-visible{outline:3px solid var(--cv-blue);outline-offset:-3px}
+.pdp-qty-kontrol input{width:64px;height:44px;border:0;border-left:1px solid #cbd5e1;
+  border-right:1px solid #cbd5e1;border-radius:0;font-weight:600}
+.pdp-qty-kontrol input:focus{box-shadow:none;outline:2px solid var(--cv-blue);outline-offset:-2px}
+.pdp-sisa-stok{font-size:.8rem;color:#4b5563;margin-bottom:1rem}
+
+.pdp-habis{padding:1rem;border:1px solid #fecaca;background:#fff5f5;border-radius:.65rem;margin-bottom:1rem}
+.pdp-percaya{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:1rem;border-top:1px solid #e5e7eb}
+.pdp-percaya-item{font-size:.76rem;color:#4b5563;line-height:1.4}
+.pdp-percaya-item strong{display:block;color:#8f1010;font-size:.75rem;margin-bottom:.15rem}
+@media (max-width:575.98px){
+  .pdp-percaya{grid-template-columns:1fr;gap:.4rem}
+  .pdp-judul{font-size:1.3rem}
+  .pdp-harga{font-size:1.4rem}
+  .pdp-thumb{grid-template-columns:repeat(4,1fr)}
+}
+.pdp-spek th{color:#5b6472;font-weight:500;width:42%;font-size:.82rem}
+.pdp-spek td{color:#1f2937;font-size:.82rem}
+.pdp-spek tr+tr th,.pdp-spek tr+tr td{border-top:1px solid #f1f5f9}
+
+/* Spesifikasi dua kolom pada layar lebar: memadatkan kolom kiri dan
+   menghilangkan ruang kosong di bawah tabel. */
+/* Spesifikasi dua kolom: tabel dipecah jadi dua dengan CSS columns pada tbody.
+   Aman untuk jumlah baris sedikit (5-8) dan turun otomatis ke 1 kolom di HP. */
+@media (min-width:992px){
+  .pdp-spek-dua tbody{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;
+    grid-auto-flow:row dense}
+  .pdp-spek-dua tr{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #f1f5f9}
+  .pdp-spek-dua tr:first-child{border-top:0}
+  .pdp-spek-dua th{width:auto;flex:0 0 auto;padding-right:.5rem}
+  .pdp-spek-dua td{text-align:right;padding-left:.5rem}
+}
+
+/* Kartu produk: judul dikunci dua baris supaya harga antar kartu sejajar. */
+.product-card h6{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+
+/* Tombol sekunder di buy box juga 48px agar semua aksi terasa sama pentingnya. */
+.pdp-form .btn-outline-cv{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+/* Chip kategori di PDP: area sentuh 44px, bukan 20px. */
+.pdp-buy .cat-chip{display:inline-flex;align-items:center;min-height:32px;padding:.2rem .7rem}
+
+/* Spesifikasi di HP: beri napas vertikal agar tidak berdesakan. */
+@media (max-width:575.98px){
+  .pdp-spek th,.pdp-spek td{padding-top:.6rem;padding-bottom:.6rem}
+  .pdp-spek th{width:44%}
+}
+
+/* Penanda data placeholder.
+   Dua varian karena latarnya berbeda: di footer (gelap) dan di kartu (terang).
+   Varian terang memakai teks cokelat gelap agar kontras lolos WCAG AA. */
+.catatan-placeholder{margin:.5rem 0 0;padding:.5rem .65rem;border-radius:.35rem;
+  border-left:3px solid #b45309;background:#fff3cd;color:#7c4a03;
+  font-size:.78rem;line-height:1.5}                      /* 6.68:1 di latar terang */
+.footer-cv .catatan-placeholder{background:rgba(250,204,21,.14);border-left-color:#facc15;
+  color:#fde68a}                                          /* 13.15:1 di footer gelap */
+
+/* === Katalog ===
+   Kepala halaman memberi tahu di mana posisi pengguna dan berapa hasilnya.
+   Panel filter menempel saat digulir agar tetap terjangkau di daftar panjang. */
+.kat-kepala{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
+  flex-wrap:wrap;margin-bottom:1.25rem}
+.kat-judul{font-size:1.45rem;font-weight:700;color:var(--cv-navy);margin:0 0 .2rem;
+  letter-spacing:-.01em}
+.kat-hitung{margin:0;font-size:.85rem;color:#5b6472}
+.kat-sisi{position:sticky;top:5rem}
+@media (max-width:991.98px){.kat-sisi{position:static;margin-bottom:1rem}}
+.kat-cari{padding-bottom:1rem;border-bottom:1px solid #e5e7eb;margin-bottom:1rem}
+.kat-sub{font-size:.8rem;font-weight:700;color:#374151;margin:0 0 .5rem}
+.kat-daftar .list-group-item{border:0;border-radius:.4rem;font-size:.875rem;color:#334155;
+  padding:.5rem .7rem;margin-bottom:.15rem}
+.kat-daftar .list-group-item:hover{background:#f1f5f9;color:var(--cv-navy)}
+.kat-daftar .list-group-item.active{background:var(--cv-blue);border-color:var(--cv-blue);
+  color:#fff;font-weight:600}
+.kat-kosong{padding:3rem 1.5rem;text-align:center;border:1px dashed #cbd5e1;
+  border-radius:.65rem;background:#fbfcfe;color:#374151}
+@media (max-width:575.98px){
+  .kat-judul{font-size:1.25rem}
+  .kat-kepala{align-items:flex-start}
+}
+
+/* Katalog: panel kiri tidak dibiarkan menggantung di daftar produk panjang. */
+.kat-sisi{padding-bottom:.5rem}
+.kat-daftar .list-group-item:last-child{margin-bottom:0}
+
+/* === Keranjang ===
+   Daftar berbasis baris (bukan tabel) supaya di HP tidak perlu digeser
+   ke samping. Number input tetap bisa diubah tanpa meninggalkan halaman. */
+.kr-kosong{padding:3rem 1.5rem;text-align:center;border:1px dashed #cbd5e1;
+  border-radius:.75rem;background:#fbfcfe}
+.kr-kosong-ikon{color:#94a3b8;margin-bottom:1rem}
+.kr-kosong-judul{font-size:1.15rem;font-weight:700;color:var(--cv-navy);margin-bottom:.5rem}
+.kr-kosong-teks{max-width:30rem;margin:0 auto 1.5rem;color:#4b5563;font-size:.9rem;line-height:1.6}
+
+.kr-daftar{border:1px solid #e5e7eb;border-radius:.65rem;overflow:hidden;background:#fff}
+.kr-baris{display:flex;gap:1rem;padding:1rem;align-items:flex-start}
+.kr-baris+.kr-baris{border-top:1px solid #f1f5f9}
+.kr-gambar{flex:0 0 96px;display:block;border-radius:.5rem;overflow:hidden;background:#f5f7fb}
+.kr-gambar img{width:96px;height:72px;object-fit:cover;display:block}
+.kr-gambar svg{width:32px;height:32px;color:#94a3b8;margin:20px auto;display:block}
+.kr-info{flex:1 1 auto;min-width:0}
+.kr-nama{display:inline-block;font-weight:600;color:#1f2937;text-decoration:none;
+  line-height:1.45;padding:.15rem 0;min-height:28px}
+.kr-nama:hover{color:var(--cv-blue)}
+.kr-harga-satuan{margin:.2rem 0 .5rem;font-size:.82rem;color:#4b5563;font-variant-numeric:tabular-nums}
+.kr-jumlah{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.kr-jumlah-input{width:72px;height:38px;text-align:center;font-weight:600}
+.kr-stok{font-size:.78rem;color:#4b5563}
+.kr-aksi{flex:0 0 auto;text-align:right}
+.kr-subtotal{font-weight:700;color:#8f1010;margin:0 0 .4rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:575.98px){
+  .kr-baris{flex-wrap:wrap}
+  .kr-gambar{flex:0 0 72px}
+  .kr-gambar img{width:72px;height:54px}
+  .kr-aksi{flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid #f1f5f9;padding-top:.6rem;margin-top:.2rem}
+  .kr-subtotal{margin:0}
+}
+
+.kr-ringkas{border:1px solid #e5e7eb;border-radius:.65rem;padding:1rem;background:#fff;
+  position:sticky;top:5rem}
+@media (max-width:991.98px){.kr-ringkas{position:static}}
+.kr-ringkas-judul{font-size:.95rem;font-weight:700;color:var(--cv-navy);margin-bottom:.85rem}
+.kr-ringkas-baris{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;margin-bottom:.5rem;
+  font-variant-numeric:tabular-nums}
+.kr-ringkas-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}
+.kr-ringkas-total>span:first-child{font-weight:600}
+.kr-total-angka{font-size:1.25rem;font-weight:700;color:var(--cv-blue);font-variant-numeric:tabular-nums}
+.kr-lanjut{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.kr-catatan{list-style:none;padding:0;margin:.85rem 0 0;font-size:.78rem;color:#4b5563;line-height:1.55}
+.kr-catatan li{position:relative;padding-left:1rem;margin-bottom:.25rem}
+.kr-catatan li::before{content:"";position:absolute;left:0;top:.45rem;width:.35rem;height:.35rem;
+  border-radius:50%;background:#94a3b8}
+
+/* === Checkout ===
+   Indikator langkah memberi tahu posisi pengguna. Opsi pengiriman/pembayaran
+   dibuat kartu (bukan radio kecil) agar mudah ditekan dan biayanya terbaca. */
+.co-langkah{list-style:none;display:flex;gap:.5rem;padding:0;margin:0 0 1.25rem;flex-wrap:wrap}
+.co-langkah-item{display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:#5b6472;
+  padding:.4rem .75rem;border-radius:2rem;background:#f1f5f9;border:1px solid #e5e7eb}
+.co-langkah-angka{display:inline-flex;align-items:center;justify-content:center;
+  width:1.3rem;height:1.3rem;border-radius:50%;background:#cbd5e1;color:#1f2937;
+  font-size:.7rem;font-weight:700;flex:0 0 auto}
+.co-langkah-item.selesai{background:#dcfce7;border-color:#bbf7d0;color:#14532d}
+.co-langkah-item.selesai .co-langkah-angka{background:#15803d;color:#fff}
+.co-langkah-item.aktif{background:#fdecec;border-color:#f7c9c9;color:#8f1010;font-weight:600}
+.co-langkah-item.aktif .co-langkah-angka{background:var(--cv-blue);color:#fff}
+
+.co-pilihan{display:grid;gap:.5rem}
+.co-opsi{position:relative}
+.co-opsi-input{position:absolute;opacity:0;width:1px;height:1px}
+.co-opsi-label{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  min-height:52px;padding:.65rem .9rem;border:1px solid #cbd5e1;border-radius:.5rem;
+  background:#fff;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.co-opsi-label:hover{border-color:#94a3b8;background:#f8fafc}
+.co-opsi-nama{font-size:.9rem;color:#1f2937;display:flex;align-items:center;gap:.5rem}
+/* Tanda centang: penanda terpilih yang tidak bergantung warna saja. */
+.co-opsi-input:checked+.co-opsi-label .co-opsi-nama::before{content:"";flex:0 0 auto;
+  width:1.05rem;height:1.05rem;border-radius:50%;border:2px solid var(--cv-blue);
+  background:radial-gradient(circle,var(--cv-blue) 0 45%,#fff 46% 100%)}
+.co-opsi-input:not(:checked)+.co-opsi-label .co-opsi-nama::before{content:"";flex:0 0 auto;
+  width:1.05rem;height:1.05rem;border-radius:50%;border:2px solid #cbd5e1;background:#fff}
+.co-opsi-biaya{font-size:.85rem;font-weight:600;color:#8f1010;font-variant-numeric:tabular-nums;
+  white-space:nowrap}
+.co-opsi-input:checked+.co-opsi-label{border-color:var(--cv-blue);background:#fdecec;
+  box-shadow:inset 0 0 0 1px var(--cv-blue)}
+.co-opsi-input:focus-visible+.co-opsi-label{outline:3px solid var(--cv-blue);outline-offset:2px}
+@media (max-width:575.98px){
+  .co-langkah-item{font-size:.72rem;padding:.35rem .55rem}
+  .co-opsi-label{min-height:48px}
+}
+
+/* Ringkasan pesanan checkout: harga tidak turun baris walau nama produk panjang. */
+.co-ringkas-nama{display:flex;justify-content:space-between;gap:.75rem;font-size:.85rem;margin-bottom:.5rem}
+.co-ringkas-nama > span:first-child{color:#4b5563;min-width:0}
+.co-ringkas-nama > span:last-child{font-weight:600;white-space:nowrap;flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+
+/* Ringkasan metode pada checkout: dua baris ringkas, label kiri nilai kanan. */
+.co-ringkas-metode{font-size:.8rem;color:#4b5563;margin-bottom:.75rem}
+.co-ringkas-metode > div{display:flex;justify-content:space-between;gap:.75rem;margin-bottom:.3rem}
+.co-ringkas-metode > div > span:last-child{color:#1f2937;font-weight:600;text-align:right}
+
+/* === Dashboard admin ===
+   Kartu produk terlaris diberi bar proporsional supaya tidak terlihat kosong,
+   dan bar status bernilai 0 tidak lagi tampil sebagai track penuh. */
+.dash-chart-skala{font-size:.72rem;color:#5b6472;margin-bottom:.4rem}
+.dash-status-bar{background:#f1f5f9}
+.dash-terlaris{margin-bottom:.85rem}
+.dash-terlaris:last-child{margin-bottom:0}
+.dash-terlaris-baris{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;
+  margin-bottom:.28rem}
+.dash-terlaris-nama{font-size:.82rem;color:#1f2937;line-height:1.35;min-width:0}
+.dash-terlaris-unit{font-size:.78rem;color:#4b5563;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dash-terlaris-track{height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden}
+.dash-terlaris-isi{height:100%;background:#e8a3a3;border-radius:3px}
+.dash-terlaris:first-of-type .dash-terlaris-isi{background:#d00000}
+
+/* === Tentang Kami ===
+   Tata letak dua kolom: cerita di kiri, data toko di kanan.
+   Nomor urut dipakai sebagai penanda bacaan, bukan hiasan. */
+.tg-kepala{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;
+  padding:1.5rem 0 1.25rem;border-bottom:1px solid #e5e7eb}
+@media (min-width:768px){.tg-kepala{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}}
+.tg-judul{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;color:var(--cv-navy);
+  letter-spacing:-.02em;margin:0 0 .6rem;line-height:1.15}
+.tg-ringkas{margin:0;color:#4b5563;font-size:.95rem;line-height:1.6;max-width:52ch}
+.tg-kepala-sisi{background:#fdf2f2;border:1px solid #f7c9c9;border-radius:.6rem;padding:.85rem 1rem}
+.tg-label{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.03em;
+  text-transform:uppercase;color:#5b6472}
+.tg-sisi-nilai{margin:0 0 .6rem;font-size:.85rem;font-weight:600;color:var(--cv-navy);line-height:1.4}
+.tg-sisi-nilai:last-child{margin-bottom:0}
+
+.tg-blok{margin-bottom:2rem}
+.tg-sub{font-size:1.05rem;font-weight:700;color:var(--cv-navy);margin:0 0 .7rem}
+.tg-teks{margin:0 0 .75rem;color:#374151;line-height:1.7;font-size:.92rem}
+.tg-teks:last-child{margin-bottom:0}
+
+.tg-daftar{list-style:none;padding:0;margin:0;border-top:1px solid #e5e7eb}
+.tg-baris{display:flex;gap:.85rem;padding:.9rem 0;border-bottom:1px solid #f1f5f9;align-items:flex-start}
+.tg-nomor{flex:0 0 auto;font-size:.78rem;font-weight:700;color:var(--cv-blue);
+  font-variant-numeric:tabular-nums;padding-top:.15rem;min-width:1.4rem}
+.tg-baris-judul{font-size:.92rem;font-weight:600;color:#1f2937;margin:0 0 .2rem}
+.tg-baris-teks{margin:0;font-size:.85rem;color:#4b5563;line-height:1.6}
+
+.tg-kartu{background:#fff;border:1px solid #e5e7eb;border-radius:.6rem;padding:.9rem;height:100%}
+.tg-kartu-judul{font-size:.86rem;font-weight:600;color:var(--cv-navy);margin:0 0 .3rem}
+.tg-kartu-teks{margin:0;font-size:.82rem;color:#4b5563;line-height:1.55}
+
+.tg-sisi{position:sticky;top:5rem;background:#fff;border:1px solid #e5e7eb;
+  border-radius:.65rem;padding:1.1rem}
+@media (max-width:991.98px){.tg-sisi{position:static;margin-top:.5rem}}
+.tg-data{margin:0}
+.tg-data > div{margin-bottom:.75rem}
+.tg-data > div:last-child{margin-bottom:0}
+.tg-data dt{font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:#5b6472;margin-bottom:.15rem}
+.tg-data dd{margin:0;font-size:.87rem;color:#1f2937;line-height:1.5}
+.tg-aksi{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding-top:1rem;
+  border-top:1px solid #f1f5f9}
+.tg-aksi .btn{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Tentang Kami: kolom kanan diberi isi tambahan agar tidak menggantung. */
+.tg-lokasi{margin-top:1rem;padding-top:1rem;border-top:1px solid #f1f5f9}
+.tg-lokasi-teks{margin:0;font-size:.82rem;color:#4b5563;line-height:1.55}
+
+/* === Masuk & Daftar ===
+   Dua kolom: alasan berakun di kiri, formulir di kanan.
+   Di layar kecil panel kiri menghilang supaya formulir langsung terlihat. */
+.ak-wadah{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;
+  max-width:56rem;margin:1.25rem auto 3rem;align-items:start}
+@media (min-width:900px){.ak-wadah{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5rem}}
+
+.ak-sisi{background:#fdf2f2;border:1px solid #f7c9c9;border-radius:.75rem;padding:1.35rem}
+@media (max-width:899.98px){.ak-sisi{padding:1rem}}
+.ak-judul{font-size:1.3rem;font-weight:700;color:var(--cv-navy);margin:0 0 .5rem;
+  letter-spacing:-.02em;line-height:1.2}
+@media (min-width:900px){.ak-judul{font-size:1.55rem}}
+.ak-teks{margin:0 0 .9rem;font-size:.88rem;color:#4b5563;line-height:1.6}
+.ak-manfaat{list-style:none;padding:0;margin:0 0 .9rem}
+.ak-manfaat li{position:relative;padding-left:1.15rem;margin-bottom:.4rem;
+  font-size:.85rem;color:#374151;line-height:1.5}
+.ak-manfaat li::before{content:"";position:absolute;left:0;top:.5em;width:.45rem;height:.45rem;
+  border-radius:50%;background:var(--cv-blue)}
+.ak-catatan{margin:0;padding-top:.85rem;border-top:1px solid #f0c9c9;
+  font-size:.85rem;color:#4b5563}
+.ak-catatan a{font-weight:600;color:var(--cv-blue)}
+
+.ak-kartu{background:#fff;border:1px solid #e5e7eb;border-radius:.75rem;
+  padding:1.35rem;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+@media (min-width:768px){.ak-kartu{padding:1.6rem}}
+.ak-baris{margin-bottom:1rem}
+.ak-baris .form-label{font-size:.82rem;font-weight:600;color:#374151;margin-bottom:.3rem}
+.ak-baris .form-control{min-height:44px;font-size:.9rem}
+.ak-sandi{position:relative}
+.ak-sandi .form-control{padding-right:6.6rem}
+.ak-lihat{position:absolute;top:50%;right:.3rem;transform:translateY(-50%);
+  min-height:36px;padding:.2rem .55rem;font-size:.74rem;font-weight:600;
+  border-radius:.3rem;z-index:2}
+.ak-ingat{margin-bottom:1.1rem;font-size:.85rem}
+.ak-ingat .form-check-input,.ak-ingat .form-check-label{cursor:pointer}
+.ak-tombol{width:100%;min-height:44px;font-weight:600}
+.ak-petunjuk{margin:.3rem 0 0;font-size:.74rem;color:#5b6472;line-height:1.45}
+.ak-kaki{margin:1rem 0 0;padding-top:.9rem;border-top:1px solid #f1f5f9;
+  font-size:.75rem;color:#5b6472;line-height:1.5}
+.ak-kaki a{color:var(--cv-blue);font-weight:600}
+
+/* === Halaman dokumen (Syarat, Privasi) ===
+   Lebar baca dibatasi supaya baris tidak terlalu panjang. */
+.dk-wadah{max-width:44rem;margin:1rem auto 3rem}
+.dk-judul{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;color:var(--cv-navy);
+  letter-spacing:-.02em;margin:0 0 .3rem;line-height:1.2}
+.dk-tanggal{margin:0 0 1.25rem;font-size:.8rem;color:#5b6472;
+  padding-bottom:.85rem;border-bottom:1px solid #e5e7eb}
+.dk-sub{font-size:.95rem;font-weight:700;color:var(--cv-navy);margin:1.4rem 0 .45rem}
+.dk-teks{margin:0 0 .7rem;font-size:.9rem;color:#374151;line-height:1.72}
+.dk-daftar{margin:0 0 .8rem;padding-left:1.1rem}
+.dk-daftar li{font-size:.9rem;color:#374151;line-height:1.7;margin-bottom:.25rem}
+.dk-teks a,.dk-daftar a{color:var(--cv-blue);font-weight:600}
+.dk-tutup{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #f1f5f9}
+
+/* Panel info di halaman akun dan dokumen: rata tinggi dengan kartu formulir. */
+@media (min-width:900px){
+  .ak-sisi{align-self:stretch}
+  .ak-sisi{display:flex;flex-direction:column}
+  .ak-catatan{margin-top:auto}
+}
+/* Tombol Lihat diberi jarak lebih lega dari tepi agar tidak menempel. */
+.ak-lihat{right:.42rem}
+
+/* === Penanda galat: bukan hanya warna ===
+   Ikon seru ditambahkan sebelum teks galat supaya pengguna buta warna
+   tetap bisa membedakan state galat dari state normal. */
+.invalid-feedback{display:block;font-weight:600}
+.invalid-feedback::before{content:"\26A0\FE0E";display:inline-block;margin-right:.3rem;
+  font-weight:700}
+.form-control.is-invalid{border-width:2px}
+@media (prefers-reduced-motion:no-preference){
+  .form-control.is-invalid{animation:ak-getar .18s ease-in-out 2}
+}
+@keyframes ak-getar{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+
+/* === Perbaikan target sentuh di layar kecil (minimum 44px) ===
+   Breadcrumb, tautan dalam teks, dan tombol kecil dinaikkan tingginya
+   tanpa mengubah tampilan desktop. */
+@media (max-width:767.98px){
+  .breadcrumb{margin-bottom:.5rem}
+  .breadcrumb .breadcrumb-item a{display:inline-flex;align-items:center;min-height:44px;padding:0 .15rem}
+  .ak-catatan a,.ak-kaki a,.dk-teks a,.dk-daftar a,.footer-cv a{
+    display:inline-flex;align-items:center;min-height:44px}
+  .ak-lihat{min-height:40px;padding:.35rem .6rem}
+  .ak-sandi .form-control{padding-right:7rem}
+  .skip-link{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* Tombol Lihat dan tombol kecil lain di HP dinaikkan ke 44px. */
+@media (max-width:767.98px){
+  .ak-lihat{min-height:44px;padding:.35rem .7rem;font-size:.78rem}
+  .ak-sandi .form-control{padding-right:7.4rem}
+  .btn-cv.mt-3,.btn-outline-cv.mt-3{min-height:44px}
+}
+
+/* Tombol hero di beranda: tinggi minimum 44px di semua layar. */
+.hero .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Kolom kanan Tentang Kami: menempel penuh setinggi kolom kiri agar tidak menyisakan ruang kosong. */
+@media (min-width:992px){
+  .tg-sisi-isi{display:flex;flex-direction:column;min-height:100%}
+  .tg-sisi-isi .tg-aksi{margin-top:auto}
+}
+
+/* === Detail Pesanan ===
+   Panduan status berupa daftar bernomor, bukan garis waktu berhias.
+   Bukti pembayaran ditampilkan supaya pengguna bisa memeriksa kirimannya. */
+.dp-judul{font-size:1.2rem;font-weight:700;color:var(--cv-navy);margin:0 0 .2rem;letter-spacing:-.01em}
+.dp-meta{margin:0;font-size:.82rem;color:#5b6472}
+.dp-badge{font-size:.75rem;padding:.4em .7em;align-self:center}
+
+.dp-tahap{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;
+  margin:0 0 1.25rem;padding:.85rem 1rem;background:#fff;border:1px solid #e5e7eb;border-radius:.6rem}
+@media (max-width:767.98px){.dp-tahap{grid-template-columns:1fr;gap:.15rem}}
+.dp-tahap-item{display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0}
+.dp-tahap-titik{flex:0 0 auto;width:.7rem;height:.7rem;border-radius:50%;
+  border:2px solid #d1d5db;background:#fff;margin-top:.3rem}
+.dp-tahap-item.selesai .dp-tahap-titik{border-color:var(--cv-blue);background:var(--cv-blue)}
+.dp-tahap-item.kini .dp-tahap-titik{box-shadow:0 0 0 3px #fdecec}
+.dp-tahap-teks{display:flex;flex-direction:column;line-height:1.3}
+.dp-tahap-teks strong{font-size:.8rem;color:#6b7280;font-weight:600}
+.dp-tahap-teks small{font-size:.72rem;color:#9ca3af}
+.dp-tahap-item.selesai .dp-tahap-teks strong{color:#1f2937}
+.dp-tahap-item.kini .dp-tahap-teks strong{color:var(--cv-blue);font-weight:700}
+
+.dp-kartu{background:#fff;border:1px solid #e5e7eb;border-radius:.6rem;padding:1rem;margin-bottom:1rem}
+.dp-kartu-judul{font-size:.9rem;font-weight:700;color:var(--cv-navy);margin:0 0 .75rem}
+.dp-tabel{font-size:.85rem}
+.dp-tabel thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:#5b6472}
+.dp-total td{padding-top:.7rem;border-top:2px solid #e5e7eb}
+
+.dp-data{margin:0}
+.dp-data > div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.5rem;
+  padding:.4rem 0;border-bottom:1px solid #f1f5f9;font-size:.85rem}
+.dp-data > div:last-child{border-bottom:0}
+.dp-data dt{font-size:.78rem;color:#5b6472;font-weight:500}
+.dp-data dd{margin:0;color:#1f2937;line-height:1.5}
+@media (max-width:575.98px){.dp-data > div{grid-template-columns:1fr;gap:0}}
+.dp-jumlah{font-weight:700;color:var(--cv-blue);font-size:.95rem}
+
+.dp-bukti{margin-top:.85rem;padding-top:.85rem;border-top:1px solid #f1f5f9}
+.dp-bukti-label{font-size:.75rem;font-weight:700;color:#5b6472;margin:0 0 .4rem;
+  text-transform:uppercase;letter-spacing:.03em}
+.dp-bukti-gambar{display:block;border:1px solid #e5e7eb;border-radius:.4rem;overflow:hidden;margin-bottom:.4rem}
+.dp-bukti-gambar img{width:100%;height:auto;display:block}
+.dp-bukti-tautan{font-size:.8rem;font-weight:600;color:var(--cv-blue);
+  display:inline-flex;align-items:center;min-height:32px}
+.dp-catatan{margin:.6rem 0 0;font-size:.78rem;color:#4b5563;line-height:1.5;
+  background:#fdf2f2;border-left:3px solid #f7c9c9;padding:.5rem .65rem;border-radius:.3rem}
+
+.dp-form{margin-top:.9rem;padding-top:.9rem;border-top:1px solid #f1f5f9}
+.dp-bantu{margin:.3rem 0 0;font-size:.72rem;color:#5b6472}
+.dp-aksi{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;padding-top:.9rem;
+  border-top:1px solid #f1f5f9}
+.dp-aksi .btn{flex:1 1 auto;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:767.98px){.dp-aksi .btn,.dp-form .btn,.dp-bukti-tautan{min-height:44px}}
+
+/* Detail pesanan: kolom kanan menempel setinggi kolom kiri.
+   Pratinjau bukti diperbesar supaya tulisan di dalamnya bisa dibaca. */
+@media (min-width:992px){
+  .dp-bayar{position:sticky;top:5rem}
+}
+.dp-bukti-gambar img{width:100%;max-height:260px;object-fit:contain;background:#fafafa}
+
+/* Klik pratinjau membuka ukuran penuh tanpa JavaScript tambahan. */
+.dp-bukti-gambar{position:relative}
+.dp-bukti-gambar::after{content:"Klik untuk memperbesar";position:absolute;right:.4rem;bottom:.4rem;
+  background:rgba(17,17,17,.78);color:#fff;font-size:.68rem;font-weight:600;
+  padding:.28rem .5rem;border-radius:.25rem;pointer-events:none}
+
+/* === Pesan hasil aksi ===
+   Ikon centang dipakai agar status sukses tidak dibedakan warna saja. */
+.ps-sukses{display:flex;align-items:center;gap:.55rem;border-left:4px solid #15803d;
+  font-size:.88rem;padding:.65rem .9rem}
+.ps-sukses > span:nth-child(2){flex:1 1 auto}
+.ps-sukses-ikon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:1.15rem;height:1.15rem;border-radius:50%;background:#15803d;color:#fff;
+  font-size:.7rem;font-weight:700;line-height:1}
+.ps-sukses .btn-close{position:static;padding:.5rem;margin:0}
+
+/* === Halaman Sukses Pemesanan ===
+   Tujuan utama halaman ini: memberi tahu langkah berikutnya. */
+.sk-kepala{text-align:center;padding:1.5rem 1rem 1.25rem}
+.sk-centang{display:inline-flex;align-items:center;justify-content:center;
+  width:2.6rem;height:2.6rem;border-radius:50%;background:#f0fdf4;border:2px solid #15803d;
+  color:#15803d;font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
+.sk-judul{font-size:1.3rem;font-weight:700;color:var(--cv-navy);margin:0 0 .4rem;letter-spacing:-.01em}
+.sk-teks{margin:0 auto;max-width:46ch;font-size:.9rem;color:#4b5563;line-height:1.6}
+
+.sk-langkah{background:#fdf2f2;border:1px solid #f7c9c9;border-radius:.65rem;
+  padding:1rem 1.1rem;margin-bottom:1.25rem}
+.sk-langkah-judul{margin:0 0 .5rem;font-size:.85rem;font-weight:700;color:var(--cv-navy)}
+.sk-langkah-daftar{margin:0 0 .85rem;padding-left:1.15rem}
+.sk-langkah-daftar li{font-size:.85rem;color:#374151;line-height:1.6;margin-bottom:.25rem}
+.sk-tombol-utama{width:100%;min-height:44px;font-weight:600}
+.sk-catatan{margin:.6rem 0 0;font-size:.75rem;color:#5b6472;line-height:1.5}
+.sk-catatan a{color:var(--cv-blue);font-weight:600}
+
+.sk-info{display:flex;flex-direction:column;gap:.2rem;background:#fff;
+  border:1px solid #e5e7eb;border-radius:.55rem;padding:.7rem .85rem}
+.sk-info-label{font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#5b6472}
+.sk-info-nilai{font-size:.85rem;font-weight:600;color:#1f2937;line-height:1.4}
+
+/* Tombol aksi di layar kecil: semua tombol dan tautan bergaya tombol
+   dinaikkan ke 44px agar mudah disentuh. Berlaku menyeluruh, bukan per halaman,
+   supaya tidak ada tombol yang terlewat. */
+@media (max-width:767.98px){
+  .btn-sm,.btn-cv,.btn-outline-cv,.btn-link,
+  .side-card .btn,.sk-langkah .btn,.kr-aksi .btn{
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .sk-langkah .btn,.kr-aksi .btn{width:100%}
+}
+
+/* Panel admin di layar sentuh: menu dan tombol aksi dinaikkan ke 44px.
+   Desktop dibiarkan apa adanya agar tabel tetap rapat. */
+@media (max-width:991.98px){
+  .admin-sidebar a,.admin-sidebar button,
+  .admin-main .btn-sm,.admin-main .btn{
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  }
+}
